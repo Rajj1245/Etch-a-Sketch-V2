@@ -9,15 +9,26 @@ resetbtn.addEventListener("click", () => {
 
   if (siz > 0 && siz <= 100) {
     container.innerHTML = "";
-    container.style.backgroundImage = 'url("./img/pant2.jpg")';
     CreateGrid(siz);
   } else if (inp !== null) {
     alert("enter a valid number between 1 and 100");
   }
 });
 
+function getRandomColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+
+  const values = [];
+  values.push(r, g, b);
+
+  return values;
+}
+
 function changeBgColor(ele) {
-  ele.style.backgroundColor = "transparent";
+  const [r, g, b] = getRandomColor();
+  ele.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
 }
 
 function CreateGrid(size) {
